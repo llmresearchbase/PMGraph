@@ -1,6 +1,6 @@
 # PMGraph — Dataset Card
 
-**Authors**: Yunqing Li and Zixiang Tang (co-first authors), Lenovo ·
+**Authors**: Yunqing Li (Lenovo) and Zixiang Tang (Columbia University), co-first authors ·
 **Contact**: yli59@lenovo.com · **License**: CC BY 4.0
 
 **Data**: https://huggingface.co/datasets/shawntzx/PMGraph (revision `v2`) · **Code**: https://github.com/llmresearchbase/PMGraph
@@ -43,8 +43,8 @@ public license records (SUDOKN's own GitHub org: no license set; the Li &
 Starly 2024 arXiv preprint: CC BY-NC-ND 4.0, the author's own prior choice
 for that one paper; the prior HuggingFace release: no license set; C-MAG's
 own arXiv paper: CC BY 4.0). Lenovo IP clearance is confirmed internally.
-Zixiang Tang (co-first-author, owner of the existing public HuggingFace
-listing) will personally handle republishing the dataset and GitHub repo.
+The dataset is published at https://huggingface.co/datasets/shawntzx/PMGraph
+and the code at https://github.com/llmresearchbase/PMGraph.
 
 ## Image release format
 Images are released as **derived Jina-CLIP-v1 embeddings (32-dim SVD-
@@ -109,8 +109,8 @@ constructed graph here is a separate artifact from that preprint. Full text
 in `LICENSE`.
 
 ## Authors / contact
-**Yunqing Li** (first author) and **Zixiang Tang** (co-first-author),
-both Lenovo. Contact: yli59@lenovo.com
+**Yunqing Li** (Lenovo) and **Zixiang Tang** (Columbia University),
+co-first authors. Contact: yli59@lenovo.com
 
 ## Citation
 The accompanying paper is under review. Until it has a published entry,

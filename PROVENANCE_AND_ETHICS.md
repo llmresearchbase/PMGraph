@@ -102,10 +102,9 @@ her.
 **Institutional and execution status (as of this round)**: Lenovo IP
 clearance has been confirmed internally by the author. Zixiang Tang
 (`shawntzx` on HuggingFace, the existing public listing's owner, and a
-C-MAG co-author) is confirmed as co-first-author (both authors Lenovo) and will
-personally handle republishing the dataset and the GitHub repository —
-resolving the earlier open question of who has write access to the
-existing public address.
+C-MAG co-author; Columbia University) is co-first-author and published the
+dataset (https://huggingface.co/datasets/shawntzx/PMGraph) and the code
+(https://github.com/llmresearchbase/PMGraph).
 
 ## 2. What is released, and in what form
 

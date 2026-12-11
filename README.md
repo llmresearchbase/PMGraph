@@ -1,15 +1,18 @@
 # PMGraph release package
 
-This package lets you reproduce every number reported in the paper from
-scratch: the corrected graph, both benchmark tasks (manufacturer–product
-relation completion, and recorded-material-relation recovery), both
-image-fusion designs, and the data-quality verification scripts. It is a
+This package lets you rebuild the corrected graph exactly, recompute the
+paper's Task A AUC table from the archived checkpoint, and rerun both
+benchmark tasks (manufacturer–product relation completion, and
+recorded-material-relation recovery), both image-fusion designs, and the
+data-quality verification scripts. Retraining reproduces the paper's
+qualitative findings but not every digit: Task A training differs between
+CPU and GPU builds (see "Paper AUC table: result provenance" below). It is a
 flat layout on purpose (scripts use simple relative filenames, matching how
 they were developed) — run everything with this directory as your working
 directory.
 
-**License: CC BY 4.0, confirmed. Authors: Yunqing Li and Zixiang Tang
-(co-first-authors, both Lenovo). Contact: yli59@lenovo.com.** `PROVENANCE_AND_ETHICS.md` documents a direct written record of
+**License: CC BY 4.0, confirmed. Authors: Yunqing Li (Lenovo) and Zixiang Tang
+(Columbia University), co-first authors. Contact: yli59@lenovo.com.** `PROVENANCE_AND_ETHICS.md` documents a direct written record of
 SUDOKN lead Farhad Ameri personally and repeatedly supplying this exact
 source data for this explicitly-stated benchmark-paper purpose; Lenovo IP
 clearance is confirmed. Code: https://github.com/llmresearchbase/PMGraph · Data:
@@ -84,7 +87,45 @@ python audit_edge_fidelity.py
 Expect: `identical edge sets (same m2i/p2i ordering): True`, and the same
 15-row / 11-graph-node known-issue list reported in the paper's Section 3.5.
 
+### Paper AUC table: result provenance
+
+Where each number in the paper's Task A AUC table comes from, and what a
+reviewer gets by running this package. "Recomputed" values were obtained on
+2026-12-11 from a fresh clone of this repository plus the HuggingFace `v2`
+data, on CPU (`torch==2.5.1+cpu`, `requirements.txt` pins), without
+retraining SAGE.
+
+| Paper row | Random | Degree-matched | How to recompute | Recomputed (CPU) |
+|---|---|---|---|---|
+| Degree baseline (overall) | 0.4154 | ≈0.500 | `experiment1_pairwise_mlp.py` (population-matched line); `experiment1_degree_baseline_precision_check.py` | 0.4154 / 0.500010 — exact |
+| Shared-space text similarity (overall) | 0.5227 | 0.5219 | `experiment1_textsim_shared_space.py` | 0.5227 / 0.5219 (3-seed mean) — exact |
+| GraphSAGE (overall) | 0.6012 | 0.545 | archived checkpoint, `experiment1_degree_matched_robustness.py` | 0.6012 / 0.5447 (3-seed mean) — exact |
+| GraphSAGE (singleton) | 0.7346 | 0.578 | archived checkpoint, `experiment1_degree_matched_robustness.py` | 0.7346 / 0.5777 (3-seed mean) — exact |
+| Pairwise MLP (overall) | 0.6952 | 0.6140 | retrains (no checkpoint shipped): `experiment1_pairwise_mlp.py` | 0.6902 / 0.6104 — environment-dependent |
+| Pairwise MLP (singleton) | 0.6887 | 0.5986 | retrains: `experiment1_pairwise_mlp.py` | 0.6841 / 0.5958 — environment-dependent |
+
+- The GraphSAGE random-negative row uses the 11,214 positives that remain
+  after degree matching; on the full 11,259-positive test set the same
+  checkpoint scores 0.5998 (`diagnose_task_a_checkpoint_device.py`,
+  recomputed exactly, singleton 0.7346).
+- The archived pairwise-MLP run (GPU) selected lr=5e-3 on validation; the CPU
+  rerun selected lr=1e-3 and lands 0.3–0.5 points lower. The paper's
+  qualitative findings hold in the rerun: on singleton products GraphSAGE
+  leads under random negatives (0.7346 vs. 0.6841) and the MLP leads under
+  degree matching (0.5958 vs. 0.5777), and the MLP leads overall under both.
+- `audit_edge_fidelity.py` reproduced all 112,598 edges, 8,900 manufacturers
+  and 72,789 products exactly in the same run.
+- Archived outputs: `results/experiment1_sage_results.md`,
+  `results/experiment1_degree_matched_results.md`,
+  `experiment1_pairwise_mlp_results.md`, `experiment1_textsim_shared_space_results.md`.
+
 ### 2. Task A — manufacturer–product relation completion (Section 4.1, 5.1)
+
+Run the archived-checkpoint commands first. `experiment1_sage_grouped.py`
+retrains SAGE and **overwrites `experiment1_sage_checkpoint.pt`**; copy the
+archived checkpoint aside before running it if you want to go back to the
+paper's numbers.
+
 ```bash
 python experiment1_sage_grouped.py          # trains SAGE, saves experiment1_sage_checkpoint.pt
 python experiment1_grouped_baselines.py     # degree baseline (+ an INVALID textsim column, see below), random negatives
