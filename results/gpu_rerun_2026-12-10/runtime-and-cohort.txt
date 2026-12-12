@@ -1,0 +1,6 @@
+Python 3.12.10; PyTorch 2.5.1+cu121; PyG 2.8.0.post1
+NumPy 2.5.3; pandas 3.0.6; scikit-learn 1.9.1
+Device: NVIDIA RTX 2000 Ada Generation Laptop GPU
+Task B test cohort
+Total test manufacturers: 1200; shared has-image group: 605
+605 sorted indices SHA-256: 003eac4eecf9b6e0b0150b5d310ed397428ddb66f364b8fde308eebcad44ef5d

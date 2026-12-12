@@ -101,13 +101,18 @@ retraining SAGE.
 | Shared-space text similarity (overall) | 0.5227 | 0.5219 | `experiment1_textsim_shared_space.py` | 0.5227 / 0.5219 (3-seed mean) — exact |
 | GraphSAGE (overall) | 0.6012 | 0.545 | archived checkpoint, `experiment1_degree_matched_robustness.py` | 0.6012 / 0.5447 (3-seed mean) — exact |
 | GraphSAGE (singleton) | 0.7346 | 0.578 | archived checkpoint, `experiment1_degree_matched_robustness.py` | 0.7346 / 0.5777 (3-seed mean) — exact |
-| Pairwise MLP (overall) | 0.6952 | 0.6140 | retrains (no checkpoint shipped): `experiment1_pairwise_mlp.py` | 0.6902 / 0.6104 — environment-dependent |
-| Pairwise MLP (singleton) | 0.6887 | 0.5986 | retrains: `experiment1_pairwise_mlp.py` | 0.6841 / 0.5958 — environment-dependent |
+| Pairwise MLP (overall) | 0.6952 | 0.6140 | retrains (no checkpoint shipped): `experiment1_pairwise_mlp.py` | 0.6902 / 0.6104 on CPU; exact on GPU (see below) |
+| Pairwise MLP (singleton) | 0.6887 | 0.5986 | retrains: `experiment1_pairwise_mlp.py` | 0.6841 / 0.5958 on CPU; exact on GPU |
 
 - The GraphSAGE random-negative row uses the 11,214 positives that remain
   after degree matching; on the full 11,259-positive test set the same
   checkpoint scores 0.5998 (`diagnose_task_a_checkpoint_device.py`,
   recomputed exactly, singleton 0.7346).
+- An independent GPU rerun from the same public release (2026-12-10,
+  `torch==2.5.1+cu121`, NVIDIA RTX 2000 Ada) reproduced the pairwise MLP
+  exactly (0.6952 / 0.6140 / 0.6887 / 0.5986) as well as the
+  archived-checkpoint rows; inputs, hashes and outputs are in
+  `results/gpu_rerun_2026-12-10/`.
 - The archived pairwise-MLP run (GPU) selected lr=5e-3 on validation; the CPU
   rerun selected lr=1e-3 and lands 0.3–0.5 points lower. The paper's
   qualitative findings hold in the rerun: on singleton products GraphSAGE
@@ -118,6 +123,14 @@ retraining SAGE.
 - Archived outputs: `results/experiment1_sage_results.md`,
   `results/experiment1_degree_matched_results.md`,
   `experiment1_pairwise_mlp_results.md`, `experiment1_textsim_shared_space_results.md`.
+  `experiment1_sage_results_cpu_retrain.md` (overall AUC 0.6945) is a CPU
+  retrain kept as evidence of the cross-environment difference, not a paper
+  number.
+- The degree-matched negatives for seeds 1–3 are released as
+  `experiment1_degree_matched_negatives_seeds1-3.pt` (keyed to the SHA-256 of
+  `frozen_split_GraphA_seed42.pt`); `experiment1_degree_matched_robustness.py`
+  regenerates the same file. Scoring the archived checkpoint on it gives
+  0.5447 / 0.5777 (overall / singleton, 3-seed mean).
 
 ### 2. Task A — manufacturer–product relation completion (Section 4.1, 5.1)
 
@@ -453,6 +466,10 @@ directory to reproduce; results are also archived in
 | `vlm_experiment/vlm_hit_at_1.py` | Section 5.5, VLM track — re-parses already-saved raw text, zero rerun |
 | `vlm_experiment/vlm_select_images.py` / `vlm_build_text_fields.py` | Builds the VLM track's image selection + text-field inputs |
 | `vlm_experiment/analyze_vlm_test_results.py` | Section 5.4's Recall@K, bootstrap CIs, parse diagnostics |
+| `experiment1_degree_matched_negatives_seeds1-3.pt` | Task A degree-matched negatives used in the paper (seeds 1–3), paired row-by-row with the frozen test positives |
+| `audit_sample_manufacturer_image_AB.csv` / `compute_audit_agreement.py` | De-identified per-item labels of the 200-item stratified image-relevance audit, and the script that recomputes the pass rates (94.83–97.10%) and agreement (97.5%, Cohen's κ=0.79) |
+| `apply_validity_mask_task_a_results.md` / `_task_b_results.md` | Archived outputs of the two validity-mask sensitivity checks |
 | `results/` | Reference outputs this code should reproduce |
+| `results/gpu_rerun_2026-12-10/` | Independent GPU rerun from the public release: input hashes, environment, Task A and Task B outputs |
 
 Full claim-by-claim traceability is in the paper's own Appendix.

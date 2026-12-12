@@ -26,8 +26,13 @@ Matching rule (declared, not tuned):
     to d+-5; if still nothing, mark unmatched and report the count instead
     of silently substituting a non-matching negative.
 Match rate, unmatched count, and realized degree gap are reported.
+
+The matched negatives for seeds 1-3 are also saved to
+experiment1_degree_matched_negatives_seeds1-3.pt, keyed to the SHA-256 of
+the frozen split they were drawn against.
 """
 import csv
+import hashlib
 import random
 import importlib.util
 import numpy as np
@@ -200,8 +205,10 @@ def main():
     s_deg_orig_full = score_degree(orig_p_all)
     s_txt_orig_full = score_textsim(orig_m_all, orig_p_all)
 
+    exported_negatives = {}
     for seed in SEEDS:
         neg_p, gap, n_exact, n_fallback, n_unmatched = build_matched_negatives(seed)
+        exported_negatives[seed] = {"neg_product": torch.as_tensor(neg_p), "degree_gap": torch.as_tensor(gap)}
         valid = neg_p >= 0
         m_pos, p_pos = pos_m[valid], pos_p[valid]
         m_neg, p_neg = pos_m[valid], neg_p[valid]  # same manufacturer as its paired positive
@@ -270,6 +277,22 @@ def main():
     with open("experiment1_degree_matched_results.md", "w", encoding="utf-8") as f:
         f.writelines(report_lines)
     print("\nwrote experiment1_degree_matched_results.md")
+
+    with open("frozen_split_GraphA_seed42.pt", "rb") as f:
+        split_sha256 = hashlib.sha256(f.read()).hexdigest()
+    torch.save({
+        "frozen_split": "frozen_split_GraphA_seed42.pt",
+        "frozen_split_sha256": split_sha256,
+        "note": ("Degree-matched negatives for the Task A test positives. Row i pairs test positive "
+                 "(positive_manufacturer[i], positive_product[i]) with negative "
+                 "(positive_manufacturer[i], seeds[s]['neg_product'][i]); -1 means unmatched (excluded). "
+                 "degree_gap is |train_degree(negative) - train_degree(positive)|; 0 = exact match."),
+        "positive_manufacturer": torch.as_tensor(pos_m),
+        "positive_product": torch.as_tensor(pos_p),
+        "positive_is_singleton": torch.as_tensor(singleton_pos_mask),
+        "seeds": exported_negatives,
+    }, "experiment1_degree_matched_negatives_seeds1-3.pt")
+    print("wrote experiment1_degree_matched_negatives_seeds1-3.pt")
 
 
 if __name__ == "__main__":

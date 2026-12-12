@@ -1,3 +1,5 @@
+> **CPU retrain, not the paper's numbers.** This file comes from retraining SAGE on a CPU build (`torch==2.5.1+cpu`); its overall AUC of 0.6945 differs from the archived GPU checkpoint used in the paper (0.5998 on the full test set; see `results/experiment1_sage_results.md` and the README's "Paper AUC table: result provenance"). Kept as evidence of the cross-environment training difference.
+
 # Experiment 1: SAGE on corrected Graph_A, frozen split (seed=42)
 
 Overall test AUC=0.6945  PR-AUC=0.6610  (lr=0.005, hidden=128, dropout=0.3, loss=focal, stop_epoch=21)

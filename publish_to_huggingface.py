@@ -43,6 +43,7 @@ DATA_PATHS = [
     "manufacturer_features_no_material.pt", "manufacturer_image_release_asset.pt",
     "manufacturer_validity_mask.pt", "excluded_entries_v1.json",
     "manufacturer_coverage_flags.pt", "manufacturer_order_for_material_task.json",
+    "experiment1_degree_matched_negatives_seeds1-3.pt", "audit_sample_manufacturer_image_AB.csv",
 ]
 
 

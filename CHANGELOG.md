@@ -36,6 +36,12 @@
   model/training stack, not something a future data version fixes.
 - **Contact for issues**: open an issue at https://github.com/llmresearchbase/PMGraph/issues, or email
   yli59@lenovo.com.
+- **2026-12-11 release supplement** (no data file changed): added the
+  Task A degree-matched negatives (seeds 1–3), the de-identified 200-item
+  image-audit labels with their agreement script, the two validity-mask
+  result files, and an independent GPU rerun; relabeled the CPU-retrain
+  Task A output as `experiment1_sage_results_cpu_retrain.md`. Tagged `v2.1`
+  on HuggingFace and GitHub; `v2` still points to the original release.
 - **Where each version lives**: v2 data is at https://huggingface.co/datasets/shawntzx/PMGraph
   (git tag `v2`), v2 code at https://github.com/llmresearchbase/PMGraph (tag `v2.0`). The original
   C-MAG-era release, which included raw website images, was withdrawn from
